@@ -1,0 +1,53 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
+bun.lockb
+
+# Generated simulator code + transcripts are intentionally *not* ignored, so a
+# fresh clone can reuse them and contributors don't each have to pay OpenRouter
+# tokens for the same set of models. If local prompt tweaks or frequent re-runs
+# produce noisy diffs, you can suppress them locally with:
+#   git update-index --skip-worktree generated-simulators/*
+# (restore tracking with --no-skip-worktree).
+.gstack/
+.icon-generator/
+
+# python tooling caches (e2e tests run via pytest)
+.pytest_cache/
+**/__pycache__/

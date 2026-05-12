@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+	--font-sans: "font", sans-serif;
+	--font-mono: "monospace", monospace;
+}
+
+/* ─── Atmospheric background ──────────────────────────────────────────────
+ * Two stacked layers, fixed to the viewport so they scroll with content
+ * but don't repeat awkwardly on long pages.
+ *   1. Radial accent wash (warm/cool blend) — gives depth.
+ *   2. Dotted grid — evokes lab notebook / oscilloscope.
+ * ─────────────────────────────────────────────────────────────────────── */
+body {
+	background-image:
+		radial-gradient(
+			ellipse 80% 50% at 80% 0%,
+			rgba(99, 102, 241, 0.10),
+			transparent 60%
+		),
+		radial-gradient(
+			ellipse 60% 50% at 0% 100%,
+			rgba(236, 72, 153, 0.08),
+			transparent 60%
+		),
+		radial-gradient(
+			circle at 1px 1px,
+			rgba(148, 163, 184, 0.18) 1px,
+			transparent 0
+		);
+	background-size: auto, auto, 28px 28px;
+	background-attachment: fixed;
+}
+:root.dark body {
+	background-image:
+		radial-gradient(
+			ellipse 80% 50% at 80% 0%,
+			rgba(99, 102, 241, 0.18),
+			transparent 60%
+		),
+		radial-gradient(
+			ellipse 60% 50% at 0% 100%,
+			rgba(236, 72, 153, 0.12),
+			transparent 60%
+		),
+		radial-gradient(
+			circle at 1px 1px,
+			rgba(148, 163, 184, 0.10) 1px,
+			transparent 0
+		);
+	background-size: auto, auto, 28px 28px;
+	background-attachment: fixed;
+}
+
+/* ─── Animations ───────────────────────────────────────────────────────── */
+@keyframes pulse-glow {
+	0%, 100% {
+		box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45),
+			0 0 0 0 rgba(99, 102, 241, 0.0);
+	}
+	50% {
+		box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12),
+			0 0 24px 0 rgba(99, 102, 241, 0.25);
+	}
+}
+.is-running {
+	animation: pulse-glow 2.4s ease-in-out infinite;
+	border-color: rgba(99, 102, 241, 0.55) !important;
+}
+
+@keyframes pulse-dot {
+	0%, 100% { opacity: 1; transform: scale(1); }
+	50%      { opacity: 0.55; transform: scale(0.85); }
+}
+.pulse-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+
+@keyframes shimmer {
+	0%   { background-position: -200% 0; }
+	100% { background-position: 200% 0; }
+}
+.shimmer-bar {
+	background: linear-gradient(
+		90deg,
+		transparent 0%,
+		rgba(99, 102, 241, 0.5) 50%,
+		transparent 100%
+	);
+	background-size: 200% 100%;
+	animation: shimmer 1.6s linear infinite;
+}
+
+/* Pendulum SVG for empty state. Two segments, slightly different periods so
+ * the motion looks chaotic-ish without needing a real ODE. */
+@keyframes swing-1 { 0%,100%{transform:rotate(35deg)} 50%{transform:rotate(-35deg)} }
+@keyframes swing-2 { 0%,100%{transform:rotate(-50deg)} 50%{transform:rotate(60deg)} }
+.swing-1 { animation: swing-1 3.7s ease-in-out infinite; transform-origin: 50% 0%; }
+.swing-2 { animation: swing-2 2.3s ease-in-out infinite; transform-origin: 50% 0%; }
+
+/* Hero gradient text (used by navbar title). */
+.gradient-text {
+	background: linear-gradient(
+		90deg,
+		#22d3ee 0%,
+		#a78bfa 50%,
+		#f472b6 100%
+	);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	background-size: 200% auto;
+	animation: hue-drift 8s linear infinite;
+}
+@keyframes hue-drift {
+	0%   { background-position: 0% 50%; }
+	100% { background-position: 200% 50%; }
+}

@@ -1,0 +1,72 @@
+name: Bug report
+description: Something broke — code, generation, rendering, anything.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+      placeholder: "When I clicked Start with model X, the panel..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: "I expected the simulator to..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps. The more deterministic, the better.
+      placeholder: |
+        1. Paste my OpenRouter key
+        2. Add model `anthropic/claude-3.5-sonnet`
+        3. Click Start
+        4. Observe ...
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Model(s) involved
+      description: OpenRouter model id(s), if relevant.
+      placeholder: e.g. anthropic/claude-3.5-sonnet, openai/gpt-4o
+
+  - type: dropdown
+    id: env
+    attributes:
+      label: Where did this happen?
+      options:
+        - Local dev (`pnpm dev`)
+        - Local prod (`pnpm build && pnpm start`)
+        - Deployed (Vercel / other)
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: |
+        Browser console, server terminal output, or screenshots/screen recordings.
+        For runtime errors, the "Re-fix with error" panel state is gold.
+      render: shell
+
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      placeholder: e.g. v22.10.0
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser + OS
+      placeholder: e.g. Chrome 130 on macOS 15.5

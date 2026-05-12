@@ -34,7 +34,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-pnpm-lock.yaml
+# Lockfiles for alternative package managers (we use pnpm; pnpm-lock.yaml is
+# committed so CI and contributors get reproducible installs).
 yarn.lock
 package-lock.json
 bun.lockb
